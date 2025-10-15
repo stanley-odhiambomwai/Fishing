@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Email Phishing Detection Dashboard</title>
+  <link rel="stylesheet" href="Style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <h1>Email Phishing Detection and Prevention Dashboard</h1>
+
+  <div class="dashboard">
+    <!-- Threat Summary -->
+    <div class="card">
+      <h3>Threat Summary</h3>
+      <div class="chart-container">
+        <canvas id="threatChart"></canvas>
+      </div>
+      <p>Safe: <span id="safeCount">0</span></p>
+      <p>Suspicious: <span id="suspiciousCount">0</span></p>
+      <p>Phishing: <span id="phishingCount">0</span></p>
+      <p><strong>Total Emails Scanned: <span id="totalCount">0</span></strong></p>
+    </div>
+
+    <!-- Recent Alerts -->
+    <div class="card recent-alerts">
+      <h3>Recent Alerts</h3>
+      <div class="alert"><span>Account Suspension</span><span class="badge high">High</span></div>
+      <div class="alert"><span>Billing Issue</span><span class="badge high">High</span></div>
+      <div class="alert"><span>Verify Your Account</span><span class="badge medium">Medium</span></div>
+      <div class="alert"><span>Payment Failure</span><span class="badge low">Low</span></div>
+    </div>
+
+    <!-- Email Details -->
+    <div class="card email-details" id="emailDetails">
+      <h3>Verify Your Account</h3>
+      <p><strong>Sender:</strong> security.team@example.com</p>
+      <p><strong>To:</strong> user@example.com</p>
+      <p><strong>Date:</strong> August 25, 2024, 10:32 AM</p>
+      <p>Dear user,<br>
+        Please verify your account by clicking the link below:<br>
+        <a href="http://secure-login.example.net" target="_blank">http://secure-login.example.net</a>
+      </p>
+    </div>
+
+    <!-- Actions -->
+    <div class="card actions">
+      <button class="quarantine" id="btnQuarantine">Quarantine</button>
+      <button class="delete" id="btnDelete">Delete</button>
+      <button class="safe" id="btnSafe">Mark as Safe</button>
+    </div>
+  </div>
+
+  <script src="Script.js"></script>
+</body>
+</html>
